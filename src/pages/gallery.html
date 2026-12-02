@@ -1,0 +1,67 @@
+<!--{"output":"gallery.html","title":"Gallery | Kingdom Solar, LLC","description":"Browse solar roof-mount, ground-mount, pool solar, battery storage, and reroofing photos from Kingdom Solar.","hero":{"title":"Gallery","image":"assets/images/gallery-06.jpg"}}-->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Solar &amp; Roofing Showcase</h2>
+          <p>Select any photo to inspect it full-screen.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <button type="button" class="gallery-item" data-index="0">
+            <img src="assets/images/gallery-01.jpg" alt="Roof-mounted solar panel installation" width="800" height="600" loading="lazy">
+            <span class="gallery-caption">Roof Mount Solar</span>
+          </button>
+          <button type="button" class="gallery-item" data-index="1">
+            <img src="assets/images/gallery-02.jpg" alt="Ground-mounted solar array in open yard" width="800" height="600" loading="lazy">
+            <span class="gallery-caption">Ground Mount Array</span>
+          </button>
+          <button type="button" class="gallery-item" data-index="2">
+            <img src="assets/images/gallery-03.jpg" alt="Solar panels supporting a residential pool" width="800" height="600" loading="lazy">
+            <span class="gallery-caption">Pool Solar System</span>
+          </button>
+          <button type="button" class="gallery-item" data-index="3">
+            <img src="assets/images/gallery-04.jpg" alt="Solar battery storage wall unit" width="800" height="600" loading="lazy">
+            <span class="gallery-caption">Battery Storage</span>
+          </button>
+          <button type="button" class="gallery-item" data-index="4">
+            <img src="assets/images/gallery-05.jpg" alt="Residential reroofing prior to solar installation" width="800" height="600" loading="lazy">
+            <span class="gallery-caption">Reroofing for Solar</span>
+          </button>
+          <button type="button" class="gallery-item" data-index="5">
+            <img src="assets/images/gallery-06.jpg" alt="Completed residential solar roof installation" width="1920" height="1080" loading="lazy">
+            <span class="gallery-caption">Residential Array</span>
+          </button>
+          <button type="button" class="gallery-item" data-index="6">
+            <img src="assets/images/gallery-07.jpg" alt="Solar consultation and financing review" width="800" height="600" loading="lazy">
+            <span class="gallery-caption">Financing Consultation</span>
+          </button>
+          <button type="button" class="gallery-item" data-index="7">
+            <img src="assets/images/gallery-08.jpg" alt="Solar installer inspecting roof panels" width="800" height="600" loading="lazy">
+            <span class="gallery-caption">System Inspection</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div
+      id="lightbox"
+      class="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightboxCaption"
+      hidden>
+      <div class="lightbox-backdrop" data-close-lightbox></div>
+      <div class="lightbox-dialog">
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo viewer">&times;</button>
+        <figure class="lightbox-figure">
+          <img id="lightboxImg" src="assets/images/gallery-01.jpg" alt="">
+          <figcaption id="lightboxCaption"></figcaption>
+        </figure>
+        <div class="lightbox-controls">
+          <button type="button" class="btn btn-outline-light btn-sm" id="lightboxPrev" aria-label="Previous photo">&larr; Previous</button>
+          <span class="lightbox-counter tabular" id="lightboxCounter"></span>
+          <button type="button" class="btn btn-outline-light btn-sm" id="lightboxNext" aria-label="Next photo">Next &rarr;</button>
+        </div>
+      </div>
+    </div>

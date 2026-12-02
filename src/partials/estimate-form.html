@@ -1,0 +1,106 @@
+    <!-- Shared Estimate Request Form -->
+    <section class="section section-alt" id="estimate">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <h2>Request a Free Estimate</h2>
+          <p>
+            Start a project with our Valdosta team or call us directly for questions about roof mounts, ground mounts, pool solar, battery backup, or reroofing.
+          </p>
+
+          <div class="contact-cards">
+            <div class="info-card">
+              <h3>Phone</h3>
+              <p>Questions or queries? Get in touch!</p>
+              <a href="tel:+12295853112" class="info-link tabular">(229) 585-3112</a>
+            </div>
+            <div class="info-card">
+              <h3>Email Support</h3>
+              <p>Our friendly team is here to help.</p>
+              <a href="mailto:info@kingdom-solar.com" class="info-link">info@kingdom-solar.com</a>
+            </div>
+            <div class="info-card">
+              <h3>Office Address</h3>
+              <p>2904 N Oak St, Valdosta, GA</p>
+            </div>
+            <div class="info-card">
+              <h3>Business Hours</h3>
+              <ul class="hours-list tabular">
+                <li><span>Mon – Fri:</span> <span>9:00 AM – 7:00 PM</span></li>
+                <li><span>Saturday:</span> <span>8:00 AM – 5:00 PM</span></li>
+                <li><span>Sunday:</span> <span>Closed</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap">
+          <form id="estimateForm" novalidate>
+            <div class="form-row">
+              <div class="field-group">
+                <label for="firstName">First Name <span aria-hidden="true">*</span></label>
+                <input type="text" id="firstName" name="firstName" required autocomplete="given-name" aria-describedby="firstNameError">
+                <span class="field-error" id="firstNameError" role="alert"></span>
+              </div>
+              <div class="field-group">
+                <label for="lastName">Last Name <span aria-hidden="true">*</span></label>
+                <input type="text" id="lastName" name="lastName" required autocomplete="family-name" aria-describedby="lastNameError">
+                <span class="field-error" id="lastNameError" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field-group">
+                <label for="email">Email <span aria-hidden="true">*</span></label>
+                <input type="email" id="email" name="email" required autocomplete="email" aria-describedby="emailError">
+                <span class="field-error" id="emailError" role="alert"></span>
+              </div>
+              <div class="field-group">
+                <label for="phone">Phone Number <span aria-hidden="true">*</span></label>
+                <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="(229) 555-0199" aria-describedby="phoneError">
+                <span class="field-error" id="phoneError" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field-group">
+                <label for="zip">Zip Code <span aria-hidden="true">*</span></label>
+                <input type="text" id="zip" name="zip" required autocomplete="postal-code" inputmode="numeric" maxlength="10" placeholder="31602" aria-describedby="zipError">
+                <span class="field-error" id="zipError" role="alert"></span>
+              </div>
+              <div class="field-group">
+                <label for="service">Service <span aria-hidden="true">*</span></label>
+                <select id="service" name="service" required aria-describedby="serviceError">
+                  <option value="">— Please choose an option —</option>
+                  <option value="Roof Mount Solar Installation">Roof Mount Solar Installation</option>
+                  <option value="Ground Mount Solar Installation">Ground Mount Solar Installation</option>
+                  <option value="Solar Panels for Pools">Solar Panels for Pools</option>
+                  <option value="Battery Storage Services">Battery Storage Services</option>
+                  <option value="Reroofing For Solar">Reroofing For Solar</option>
+                </select>
+                <span class="field-error" id="serviceError" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4" placeholder="Tell us about your roof, power bill, or project goals..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-full">Request Free Estimate</button>
+          </form>
+
+          <div id="formSuccess" class="form-success" hidden tabindex="-1" aria-live="polite">
+            <h3>Demo Preview — Request Prepared</h3>
+            <p>
+              This mockup runs locally in your browser without a form server. Your request has been formatted below—use your email app to send it directly to Kingdom Solar, or call <a href="tel:+12295853112">(229) 585-3112</a>.
+            </p>
+            <pre class="summary-preview" id="formSummaryText"></pre>
+            <div class="success-actions">
+              <a id="mailtoSubmitLink" href="mailto:info@kingdom-solar.com" class="btn btn-primary">Send via Email App</a>
+              <button type="button" id="copyFormBtn" class="btn btn-outline">Copy Details</button>
+              <button type="button" id="resetFormBtn" class="btn btn-ghost">Edit Request</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>

@@ -1,6 +1,6 @@
-# Kingdom Solar, LLC — Redesigned Website Mockup
+# Kingdom Solar, LLC — Multi-Page Website Mockup
 
-Responsive single-page website mockup for **Kingdom Solar, LLC** (owned by Blake Justice in Valdosta, GA), preserving the section structure of [mission-kingdomsolar.com](https://mission-kingdomsolar.com/) while improving mobile usability, accessibility, conversion flow, and local trust.
+Responsive multi-page website mockup for **Kingdom Solar, LLC** (owned by Blake Justice in Valdosta, GA), matching the navigation structure and page split of [mission-kingdomsolar.com](https://mission-kingdomsolar.com/) while improving mobile usability, accessibility, conversion flow, and local trust.
 
 ## Business Information
 - **Company**: Kingdom Solar, LLC
@@ -11,17 +11,25 @@ Responsive single-page website mockup for **Kingdom Solar, LLC** (owned by Blake
 - **Facebook**: [Kingdom Solar on Facebook](https://www.facebook.com/KSKingdomSolar/)
 - **Sister Company**: [Cornerstone Construction & Restoration LLC](https://www.facebook.com/p/Cornerstone-Construction-Restoration-LLC-61590097280262/) (handles reroofing work)
 
-## Sections & Features
-- **Top Bar & Sticky Header**: Discount callout (Veteran/Military, First Responder, Teacher), click-to-call, and keyboard-accessible mobile drawer.
-- **Hero & Trust Strip**: Residential solar hero with HomeAdvisor Screened & Approved, Google Reviews, and GoodLeap financing indicators.
-- **About / Mission**: Company background and founder story (Blake Justice) with quick contact card.
-- **5 Solar Services**: Touch-friendly cards (replacing hover-flip cards) for Roof Mount, Ground Mount, Pool Solar, Battery Storage, and Reroofing for Solar (linking to Cornerstone Construction & Restoration).
-- **How Going Solar Works**: 4-step homeowner process replacing the off-topic solar sales recruiting articles.
-- **Why Solar & Quick Bill Estimator**: Accessible ARIA tabs plus an interactive monthly bill/rate calculator that sends ballpark specs directly into the estimate form.
-- **Discounts, Financing, Gallery & Reviews**: GoodLeap / Sunlight Financial / Mosaic financing info, 8-photo lightbox gallery, and verbatim Google/HomeAdvisor client reviews.
-- **Areas We Serve, FAQs & Estimate Form**: 8-city service map, native `<details>` FAQ accordion, and client-side validated estimate form.
-  - **Note**: This mockup has no backend form handler; submitting the form prepares an inline demo confirmation with a prefilled `mailto:info@kingdom-solar.com` link.
+## Pages Built (`22` HTML files in root)
+- `index.html` — Home (hero, trust strip, About summary, 5 services overview, How Going Solar Works, Why Solar tabs + Quick Bill Estimator, discount band, reviews, financing teaser, areas teaser, estimate form)
+- `about.html` — About Us & Founder story (Blake Justice)
+- `mission-x.html` — Mission X overview
+- `services.html` — Services overview + 4-step process
+- Service detail pages: `roof-mount-solar.html`, `ground-mount-solar.html`, `pool-solar.html`, `battery-storage.html`, `reroofing-for-solar.html`
+- `areas.html` — Service map & city directory
+- City pages: `valdosta-ga.html`, `macon-ga.html`, `savannah-ga.html`, `albany-ga.html`, `columbus-ga.html`, `warner-robins-ga.html`, `columbus-oh.html`, `cincinnati-oh.html`
+- `gallery.html` — 8-photo solar & roofing showcase with accessible lightbox
+- `faqs.html` — Solar homeowner FAQs
+- `financing.html` — Sunlight Financial, Mosaic & GoodLeap financing options
+- `contact.html` — Contact cards & estimate form
 
-## How to Run Locally
-- Open `index.html` directly in a browser, or serve locally:
-  - `python -m http.server 8080` (or Node HTTP server) and open `http://localhost:8080`.
+*(Note: Merch was omitted because the original page had no store URL linked on its "Shop Now" button. The estimate form is demo-only with no backend server and prepares a prefilled `mailto:info@kingdom-solar.com` summary.)*
+
+## Editing & Building
+Edit shared partials (`src/partials/`), pages (`src/pages/`), or the city template (`src/templates/city.html`), then regenerate the root HTML files:
+
+```bash
+node tools/build.js
+node tools/check-links.js
+```

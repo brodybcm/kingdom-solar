@@ -16,46 +16,100 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', updateHeaderShadow, { passive: true });
   updateHeaderShadow();
 
-  // 3. Mobile Navigation Toggle
+  // 3. Mobile Navigation Drawer & Dropdown Submenus
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const mainNav = document.getElementById('mainNav');
+  const subItems = Array.from(document.querySelectorAll('.has-sub'));
+
+  function closeAllSubmenus(exceptItem = null) {
+    subItems.forEach((item) => {
+      if (item === exceptItem) return;
+      item.classList.remove('open');
+      const toggle = item.querySelector('.sub-toggle');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    });
+  }
 
   function closeMobileMenu(restoreFocus = false) {
     if (!mobileMenuBtn || !mainNav) return;
     mainNav.classList.remove('open');
     mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    closeAllSubmenus();
     if (restoreFocus) mobileMenuBtn.focus();
   }
+
+  subItems.forEach((item) => {
+    const toggle = item.querySelector('.sub-toggle');
+    if (!toggle) return;
+
+    toggle.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const willOpen = !item.classList.contains('open');
+      closeAllSubmenus(willOpen ? item : null);
+      item.classList.toggle('open', willOpen);
+      toggle.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    item.addEventListener('focusout', () => {
+      setTimeout(() => {
+        if (!item.contains(document.activeElement) && item.classList.contains('open')) {
+          item.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      }, 0);
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (mainNav && !mainNav.contains(e.target)) {
+      closeAllSubmenus();
+    }
+  });
 
   if (mobileMenuBtn && mainNav) {
     mobileMenuBtn.addEventListener('click', () => {
       const isOpen = mainNav.classList.toggle('open');
       mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+      if (!isOpen) closeAllSubmenus();
     });
 
     mainNav.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => closeMobileMenu(false));
     });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && mainNav.classList.contains('open')) {
-        closeMobileMenu(true);
-      }
-    });
   }
 
-  // 4. Service Card Quick-Preselect
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const openSub = subItems.find((item) => item.classList.contains('open'));
+    if (openSub) {
+      e.preventDefault();
+      const toggle = openSub.querySelector('.sub-toggle');
+      closeAllSubmenus();
+      toggle?.focus();
+      return;
+    }
+    if (mainNav && mainNav.classList.contains('open')) {
+      e.preventDefault();
+      closeMobileMenu(true);
+    }
+  });
+
+  // 4. Preselect Service on Load (from body[data-preselect] or ?service=...)
   const serviceSelect = document.getElementById('service');
   const firstNameInput = document.getElementById('firstName');
-  document.querySelectorAll('[data-preselect]').forEach((link) => {
-    link.addEventListener('click', () => {
-      const target = link.dataset.preselect;
-      if (serviceSelect && target) {
-        serviceSelect.value = target;
-        clearFieldError(serviceSelect);
+  if (serviceSelect) {
+    const queryService = new URLSearchParams(window.location.search).get('service');
+    const desiredService = queryService || document.body.dataset.preselect || '';
+    if (desiredService) {
+      const matchingOption = Array.from(serviceSelect.options).find(
+        (opt) => opt.value.toLowerCase() === desiredService.trim().toLowerCase()
+      );
+      if (matchingOption) {
+        serviceSelect.value = matchingOption.value;
       }
-    });
-  });
+    }
+  }
 
   // 5. Accessible Why Solar Tablist
   const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
@@ -120,30 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (estBill) estBill.addEventListener('input', renderEstimate);
   if (estRate) estRate.addEventListener('input', renderEstimate);
-  renderEstimate();
-
-  if (sendEstimateBtn) {
-    sendEstimateBtn.addEventListener('click', () => {
-      const { bill, rate, kwh, kw } = computeEstimate();
-      const note = [
-        `Rough Estimator Input (verify with free on-site quote):`,
-        `- Monthly Electric Bill: $${bill.toFixed(0)}`,
-        `- Utility Rate: $${rate.toFixed(2)}/kWh`,
-        `- Approx. Usage: ${Math.round(kwh).toLocaleString('en-US')} kWh/mo`,
-        `- Rough System Size: ${kw.toFixed(1)} kW`
-      ].join('\n');
-
-      if (messageTextarea) {
-        messageTextarea.value = note;
-      }
-      if (formSuccess && !formSuccess.hidden) {
-        formSuccess.hidden = true;
-        if (estimateForm) estimateForm.hidden = false;
-      }
-      document.getElementById('contact')?.scrollIntoView({ behavior: getScrollBehavior() });
-      firstNameInput?.focus();
-    });
-  }
+  if (estBill || estRate) renderEstimate();
 
   function getScrollBehavior() {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
@@ -246,6 +277,29 @@ document.addEventListener('DOMContentLoaded', () => {
   const copyFormBtn = document.getElementById('copyFormBtn');
   const resetFormBtn = document.getElementById('resetFormBtn');
 
+  if (sendEstimateBtn) {
+    sendEstimateBtn.addEventListener('click', () => {
+      const { bill, rate, kwh, kw } = computeEstimate();
+      const note = [
+        `Rough Estimator Input (verify with free on-site quote):`,
+        `- Monthly Electric Bill: $${bill.toFixed(0)}`,
+        `- Utility Rate: $${rate.toFixed(2)}/kWh`,
+        `- Approx. Usage: ${Math.round(kwh).toLocaleString('en-US')} kWh/mo`,
+        `- Rough System Size: ${kw.toFixed(1)} kW`
+      ].join('\n');
+
+      if (messageTextarea) {
+        messageTextarea.value = note;
+      }
+      if (formSuccess && !formSuccess.hidden) {
+        formSuccess.hidden = true;
+        if (estimateForm) estimateForm.hidden = false;
+      }
+      document.getElementById('estimate')?.scrollIntoView({ behavior: getScrollBehavior() });
+      firstNameInput?.focus();
+    });
+  }
+
   const requiredFields = [
     {
       el: document.getElementById('firstName'),
@@ -291,11 +345,6 @@ document.addEventListener('DOMContentLoaded', () => {
       el.removeAttribute('aria-invalid');
       if (errEl) errEl.textContent = '';
     }
-  }
-
-  function clearFieldError(el) {
-    const item = requiredFields.find((f) => f.el === el);
-    if (item) setFieldError(el, item.errId, '');
   }
 
   requiredFields.forEach(({ el, errId, validate }) => {
