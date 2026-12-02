@@ -583,6 +583,17 @@ a:hover {
   color: var(--navy);
 }
 
+.trust-link {
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: color 0.15s ease, opacity 0.15s ease;
+}
+
+.trust-link:hover {
+  color: var(--blue);
+  text-decoration: underline;
+}
+
 .trust-badge-img {
   height: 34px;
   width: auto;
@@ -992,6 +1003,27 @@ a:hover {
   width: auto;
 }
 
+.partner-logo-sunlight {
+  height: 20px;
+  width: auto;
+}
+
+.partner-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.partner-link:hover {
+  border-color: var(--blue);
+  background: var(--blue-tint);
+}
+
 .partner-text-badge {
   padding: 5px 12px;
   background: var(--white);
@@ -1070,6 +1102,20 @@ a:hover {
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
+}
+
+.badge-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.badge-link:hover {
+  border-color: var(--border);
+  background: var(--surface);
 }
 
 .review-badges img {
